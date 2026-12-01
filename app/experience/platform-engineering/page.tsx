@@ -30,7 +30,7 @@ const contributions = [
     title: 'Technical leadership',
     scope: 'Mentoring and delivery coordination',
     body: 'I directly mentored 10 engineers and provided wider technical guidance to more than 20. My responsibilities included technical planning, code reviews and cross-functional delivery coordination alongside implementation work.',
-    detail: 'Before BotCalm, I led three engineers at Sphiria Digital Studio building a customer portal for ticket management, task assignment and client communication.',
+    detail: 'Previously, I led three engineers at Sphiria Digital Studio building a customer portal for ticket management, task assignment and client communication.',
   },
 ] as const;
 
@@ -42,8 +42,8 @@ export default function ProfessionalWork() {
         <p className="mb-5 text-sm text-[var(--color-mark)]">Professional work · BotCalm · July 2024 – November 2026</p>
         <h1 className="display t-display">Architecture, delivery and the team behind them.</h1>
         <p className="t-body-lg mt-8 text-[var(--color-ink-2)]">
-          I joined BotCalm as a full-stack software engineer and moved into a team lead
-          role in January 2025. My work combined product implementation, backend
+          I joined as a full-stack software engineer and moved into a team lead role
+          in January 2025. My work combined product implementation, backend
           architecture and the shared foundations used by engineering teams.
         </p>
       </header>

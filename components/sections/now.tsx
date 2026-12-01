@@ -27,9 +27,9 @@ export default function Now() {
             </p>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#c6cad0]">
-              At BotCalm, I worked across full-stack applications and a Go-based financial
-              compliance platform. My responsibilities included architecture design, backend
-              implementation, shared tooling and hands-on mentoring.
+              My work spans full-stack applications and a Go-based financial compliance
+              platform, from architecture design and backend implementation to shared
+              tooling and hands-on mentoring.
             </p>
             <dl className="mt-14 grid grid-cols-1 gap-x-6 gap-y-8 border-t border-white/15 pt-10 sm:grid-cols-3">
               {now.figures.map((f) => (

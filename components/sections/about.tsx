@@ -42,11 +42,10 @@ export default function About() {
                     experience in Go and AWS infrastructure.
                   </p>
                   <p className="t-body">
-                    At BotCalm, my work covered full-stack applications, backend architecture,
-                    tenant-aware authentication, TypeScript SDKs and deployment workflows.
-                    I created reusable project templates adopted across all company teams and
-                    projects, directly mentored 10 engineers and provided wider technical
-                    guidance to more than 20.
+                    I work across the product and the systems behind it: interfaces, APIs,
+                    authentication and deployment workflows. I also build shared tooling,
+                    review code and mentor engineers, helping teams turn technical plans
+                    into working software.
                   </p>
                   <p className="t-body">
                     Before engineering, I worked in healthcare revenue cycle operations at
