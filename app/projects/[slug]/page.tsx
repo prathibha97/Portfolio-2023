@@ -30,8 +30,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
       <div className="my-12 grid gap-10 md:grid-cols-[2fr_1fr]">
         <section><h2 className="t-h3">Project overview</h2><p className="t-body mt-5 text-[var(--color-ink-2)]">{project.description}</p>{project.provenance === 'Course / tutorial project' && <p className="t-body mt-5 text-[var(--color-ink-2)]">Built as course or tutorial practice. This project demonstrates learning and implementation experience; it is presented separately from professional work.</p>}</section>
-        <aside><h2 className="text-sm font-medium">Built with</h2><p className="mt-3 text-base text-[var(--color-ink-2)]">{project.stack.join(', ')}</p><a className="mt-7 inline-flex min-h-11 items-center bg-[var(--color-ink)] px-6 py-3 text-sm text-[var(--color-paper)]" href={project.link} target="_blank" rel="noreferrer">Visit live project<span className="sr-only"> (opens in a new tab)</span></a></aside>
+        <aside><h2 className="text-sm font-medium">Built with</h2><p className="mt-3 text-base text-[var(--color-ink-2)]">{project.stack.join(', ')}</p><a className="mt-7 inline-flex min-h-11 items-center bg-[var(--color-ink)] px-6 py-3 text-sm text-[var(--color-paper)]" href={project.link} target="_blank" rel="noreferrer">{'linkLabel' in project ? project.linkLabel : 'Visit live project'}<span className="sr-only"> (opens in a new tab)</span></a></aside>
       </div>
+      {'caseStudy' in project && <section aria-label="Engineering case study" className="mb-12 border-t border-[var(--color-rule-strong)] pt-10"><p className="mb-10 text-sm text-[var(--color-mark)]">Engineering notes</p><div className="space-y-10">{project.caseStudy.map(section => <article key={section.title} className="grid gap-4 md:grid-cols-[1fr_2fr]"><h2 className="t-h3">{section.title}</h2><p className="t-body max-w-3xl text-[var(--color-ink-2)]">{section.body}</p></article>)}</div></section>}
     </main>
   );
 }

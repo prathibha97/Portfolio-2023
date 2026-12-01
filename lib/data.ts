@@ -2,6 +2,7 @@ import ecomAdminImg from '@/public/assets/images/ecommerce-admin.png';
 import ecomImg from '@/public/assets/images/ecommerce.png';
 import emsImg from '@/public/assets/images/ems.png';
 import lingoImg from '@/public/assets/images/lingo.png';
+import nodesweepImg from '@/public/assets/images/nodesweep.png';
 
 export const profile = {
   name: 'Prathibha Ratnayake',
@@ -66,13 +67,50 @@ export type SectionName = (typeof sectionLinks)[number]['name'] | 'Home';
 /** Existing projects retained while the independent showcase develops. */
 export const upcomingProjects = [
   { slug: 'trimora', title: 'Trimora', status: 'Nearly ready' },
-  { slug: 'nodesweep', title: 'NOdeSweep', status: 'Nearly ready · in development' },
   { slug: 'interview-tracker', title: 'Interview Tracker', status: 'Nearly ready' },
   { slug: 'tiny-link', title: 'Tiny Link', status: 'In development' },
   { slug: 'forge', title: 'Forge', status: 'In development' },
 ] as const;
 
 export const projectsData = [
+  {
+    title: 'NodeSweep',
+    provenance: 'Independent project',
+    summary: 'A local storage explorer for the dependencies your projects leave behind',
+    description:
+      'NodeSweep discovers Node.js projects, measures their node_modules folders, and makes cleanup a deliberate review process. A graphite-and-olive explorer connects a Next.js interface to a NestJS filesystem API, with SQLite keeping scan history and folder-level cleanup results on the same machine. The repository also includes a landing page and a read-only demo that works without the backend.',
+    stack: ['Next.js', 'NestJS', 'TypeScript', 'SQLite', 'Turborepo'],
+    imageUrl: nodesweepImg,
+    link: 'https://github.com/prathibha97/NOdeSweep/tree/dev',
+    linkLabel: 'View source on GitHub',
+    year: '2026',
+    caseStudy: [
+      {
+        title: 'The problem',
+        body: 'Old prototypes and side projects keep their installed dependencies long after the work has moved on. The useful question is which folders take up space and what can be removed without touching source files. NodeSweep starts with discovery and measurement, then leaves the cleanup decision with the developer.',
+      },
+      {
+        title: 'From backend to usable product',
+        body: 'I reorganized the existing NestJS backend into a pnpm and Turborepo monorepo, then built a Next.js App Router frontend with Tailwind, shadcn/ui and SWR. Native folder browsing removes the need to copy filesystem paths. A selected-project pane shows direct package measurements alongside the sortable project list.',
+      },
+      {
+        title: 'Pagination that reaches the database',
+        body: 'Project search, sorting and pagination run in SQLite with filtered counts and stable ordering. Activity combines scan and cleanup jobs, applies pagination before loading individual records, and supports type and status filters. Cleanup selections persist across project pages; dashboard totals use SQL aggregates instead of loading every record.',
+      },
+      {
+        title: 'Making cleanup reviewable',
+        body: 'Cleanup defaults to a dry run. The interface lists exact folders and measured bytes, then requires a separate acknowledgement before permanent deletion. The backend rejects arbitrary directory targets, symlink targets and symlink ancestors. Source files and lockfiles stay in place. The API binds to loopback, and native-picker requests are restricted to local callers.',
+      },
+      {
+        title: 'Verification',
+        body: 'The verified build passes 13 backend tests, three frontend API-boundary tests and five Chrome browser tests. The browser flow covers discovery, scanning, analysis, preview, confirmation, fixture deletion and rescan. Other checks cover paginated API boundaries, cross-page selection, mobile layout and a demo that makes no backend requests. Destructive tests use temporary folders and an in-memory database.',
+      },
+      {
+        title: 'Current scope and tradeoffs',
+        body: 'This is a local developer tool with source available on the dev branch. The read-only sample workspace is included in the repository; a public hosted NodeSweep deployment is not linked here. Measurements are logical file bytes and skip symlinks, so shared package stores can differ. Dependency-usage analysis is heuristic. Trash/restore, durable job recovery and immutable cleanup plans remain future work.',
+      },
+    ],
+  },
   {
     title: 'Lingo',
     provenance: 'Course / tutorial project',
