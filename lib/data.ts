@@ -28,11 +28,11 @@ export const profile = {
   },
 } as const;
 
-/** What I'm actually doing right now — the part a CV buries on page one. */
+/** Verified professional contributions, separate from independent projects. */
 export const now = {
   company: 'BotCalm',
   headline:
-    'Full-stack delivery, platform architecture and engineering teams that grow together.',
+    'Architecture, hands-on delivery and technical leadership.',
   figures: [
     { value: '17', label: 'services in the compliance platform architecture I designed' },
     { value: '10', label: 'engineers directly mentored' },
@@ -47,8 +47,8 @@ export const now = {
 } as const;
 
 export const navLinks = [
-  { name: 'Work', hash: '#work' },
   { name: 'Experience', hash: '#now' },
+  { name: 'Work', hash: '#work' },
   { name: 'About', hash: '#about' },
   { name: 'Path', hash: '#path' },
   { name: 'Writing', hash: '/writing' },
@@ -56,8 +56,8 @@ export const navLinks = [
 ] as const;
 
 export const sectionLinks = [
-  { name: 'Work', hash: '#work' },
   { name: 'Experience', hash: '#now' },
+  { name: 'Work', hash: '#work' },
   { name: 'About', hash: '#about' },
   { name: 'Path', hash: '#path' },
   { name: 'Contact', hash: '#contact' },
@@ -174,24 +174,26 @@ export const projectsData = [
   {
     title: 'Commerce CMS',
     provenance: 'Existing project',
-    summary: 'Multi-tenant admin, and the API underneath it',
+    summary: 'One dashboard and API for multiple storefronts',
     description:
-      'An admin for running several storefronts from one account — products, billboards, variants and orders, scoped per store. It doubles as the API the storefront below runs on, so the two were designed as one system rather than a frontend and a backend that met later.',
-    stack: ['Next.js', 'MySQL', 'Prisma', 'NextAuth'],
+      'A multi-store dashboard with Clerk authentication, Prisma and PostgreSQL on Neon. Manage products, categories, billboards, sizes and colors; upload images through Cloudinary; and supply the companion storefront through store-scoped public APIs. Stable store slugs create shareable storefront links without a redeployment.',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Clerk', 'Stripe'],
     imageUrl: ecomAdminImg,
     link: 'https://ecommerce-admin-pink-gamma.vercel.app/',
-    year: '2023',
+    sourceLink: 'https://github.com/prathibha97/ecommerce-admin',
+    year: '2023 · updated 2026',
   },
   {
     title: 'Commerce Storefront',
     provenance: 'Existing project',
-    summary: 'The customer half of the same system',
+    summary: 'Dynamic stores with separate persistent carts',
     description:
-      'Cart, filtering and Stripe checkout against the CMS API, with webhook-driven fulfilment so orders settle without anyone watching the dashboard. Built second, which meant the API got a real consumer before it got frozen.',
-    stack: ['Next.js', 'Stripe', 'TypeScript'],
+      'One Next.js deployment serves multiple stores through stable /stores/<slug> URLs. Store discovery comes from the admin API, while each store has its own catalog, category routes and persistent cart. Checkout uses the companion admin’s Stripe integration, validates product ownership and returns customers to the originating store.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Stripe'],
     imageUrl: ecomImg,
     link: 'https://ecommerce-store-three-plum.vercel.app/',
-    year: '2023',
+    sourceLink: 'https://github.com/prathibha97/ecommerce-store',
+    year: '2023 · updated 2026',
   },
 ] as const;
 
@@ -200,8 +202,7 @@ export const experiencesData = [
     title: 'Software Engineer – Team Lead',
     org: 'BotCalm (Pvt) Ltd · Remote',
     description: 'Designed a Go-based financial compliance platform architecture, including service boundaries, Kafka event flows and Kubernetes deployment topology. Led technical planning and cross-functional delivery, directly mentored 10 engineers and provided wider guidance to 20+ engineers. Created React, Next.js and NestJS templates adopted across all company teams and projects. Developed tenant-aware authentication, permissions, TypeScript SDK functionality and NestJS backend features, and contributed Terraform configurations for AWS infrastructure.',
-    date: 'Jan 2025 — Present',
-    current: true,
+    date: 'Jan 2025 — Nov 2026',
   },
   {
     title: 'Software Engineer (Full Stack)',

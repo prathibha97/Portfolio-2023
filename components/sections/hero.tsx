@@ -5,9 +5,9 @@ import { useSectionInView } from '@/lib/hooks';
 import { useRef } from 'react';
 
 const capabilities = [
-  { title: 'Product thinking.', detail: 'React, Next.js and TypeScript for the interfaces people use.' },
-  { title: 'Systems experience.', detail: 'Node.js, Go and cloud infrastructure behind the product.' },
-  { title: 'Team leadership.', detail: 'Mentoring, shared foundations and practical engineering standards.' },
+  { title: 'Product delivery.', detail: 'TypeScript, React, Next.js and Node.js across interfaces, APIs and integrations.' },
+  { title: 'Backend architecture.', detail: 'Service boundaries, Kafka event flows and Kubernetes deployment planning.' },
+  { title: 'Team leadership.', detail: '10 engineers directly mentored, with wider technical guidance for 20+.' },
 ];
 
 export default function Hero() {
@@ -18,14 +18,15 @@ export default function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
         <div>
           <p className="mb-6 text-sm font-medium text-[var(--color-mark)]">Full-stack engineer &amp; team lead</p>
-          <h1 className="display t-display">Good products.<br />Solid engineering.</h1>
+          <h1 className="display t-display">Full-stack products.<br />Backend systems.<br />Teams that deliver.</h1>
           <p className="t-body mt-8 text-[var(--color-ink-2)]">
-            I&rsquo;m {profile.shortName}. I build interfaces, APIs and the foundations that help teams deliver
-            &mdash; with TypeScript, React, Next.js and Node.js at the core.
+            I&rsquo;m {profile.shortName}, a full-stack engineer and team lead. I build with TypeScript,
+            React, Next.js and Node.js, with experience designing Go service architectures
+            and supporting engineers across teams.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#work" className="inline-flex min-h-11 items-center bg-[var(--color-ink)] px-6 py-3 text-sm text-[var(--color-paper)]">Explore my work</a>
-            <a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center border border-[var(--color-rule-strong)] px-6 py-3 text-sm">Get in touch</a>
+            <a href="#now" className="inline-flex min-h-11 items-center bg-[var(--color-ink)] px-6 py-3 text-sm text-[var(--color-paper)]">View my experience</a>
+            <a href={profile.resume} download={profile.resumeFilename} className="inline-flex min-h-11 items-center border border-[var(--color-rule-strong)] px-6 py-3 text-sm">Download résumé</a>
           </div>
         </div>
         <aside aria-label="What I bring" className="border-l-2 border-[var(--color-mark)] bg-[var(--color-paper-sunk)] p-7 sm:p-9">

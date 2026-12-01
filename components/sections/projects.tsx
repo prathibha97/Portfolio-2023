@@ -15,8 +15,8 @@ export default function Projects() {
     <section id="work" ref={ref} className="section scroll-mt-14 pt-4">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-[var(--color-rule-strong)] pt-6">
-          <div><p className="mb-4 text-sm text-[var(--color-mark)]">Selected work</p><h2 className="display t-h2">Built to learn.<br />Made to be used.</h2></div>
-          <p className="max-w-md text-base text-[var(--color-ink-2)]">Independent tools, product builds and learning work, with the implementation details and engineering decisions behind them.</p>
+          <div><p className="mb-4 text-sm text-[var(--color-mark)]">Selected work</p><h2 className="display t-h2">Products, tools.<br />Engineering decisions.</h2></div>
+          <p className="max-w-md text-base text-[var(--color-ink-2)]">Selected applications and developer tools, with source code, implementation notes and current limitations. Course work is labeled separately.</p>
         </div>
         <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {projectsData.map(project => (

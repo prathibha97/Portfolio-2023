@@ -51,14 +51,15 @@ export default function Contact() {
           <h2 className="t-meta col-span-12 mb-8 md:col-span-2 md:mb-0 md:self-start md:sticky md:top-20">Contact</h2>
 
           <div className="col-span-12 md:col-span-10">
-            <p className="display t-h2 max-w-[16ch]">Tell me what you&rsquo;re building.</p>
+            <p className="display t-h2 max-w-[16ch]">Let&rsquo;s talk about your team.</p>
 
             <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14">
               <div className="col-span-12 min-w-0 lg:col-span-5">
                 <p className="t-body text-[var(--color-ink-2)]">
-                  I&rsquo;m looking for my next engineering role and I take freelance work
-                  alongside my current job &mdash; full-stack products, Go services, or a short
-                  focused sprint. A paragraph about the problem gets a faster answer than a brief.
+                  I&rsquo;m available for Senior Full-Stack Engineer roles and freelance projects.
+                  My strongest hands-on stack is TypeScript, React, Next.js and Node.js,
+                  alongside experience in Go and backend architecture. Tell me about the role
+                  or project, your team and the timeframe.
                 </p>
 
                 <p className="mt-8 text-[clamp(1rem,1.7vw,1.5rem)] font-medium leading-relaxed">
@@ -119,7 +120,7 @@ export default function Contact() {
 
                     <div>
                       <label htmlFor="message" className="t-meta mb-2 block">
-                        What are you building?
+                        About the role or project
                       </label>
                       <textarea
                         id="message"
@@ -127,7 +128,7 @@ export default function Contact() {
                         required
                         maxLength={5000}
                         rows={8}
-                        placeholder="The problem, the stack, and roughly when you need it."
+                        placeholder="The role or project, your stack, and when you would like to start."
                         className={`${field} min-h-40 resize-y`}
                       />
                     </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { now } from '@/lib/data';
 import { useSectionInView } from '@/lib/hooks';
 import { useRef } from 'react';
@@ -25,7 +26,11 @@ export default function Now() {
               {now.headline}
             </p>
 
-            {/* The numbers do the work the old "6+ years" stat row was faking. */}
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#c6cad0]">
+              At BotCalm, I worked across full-stack applications and a Go-based financial
+              compliance platform. My responsibilities included architecture design, backend
+              implementation, shared tooling and hands-on mentoring.
+            </p>
             <dl className="mt-14 grid grid-cols-1 gap-x-6 gap-y-8 border-t border-white/15 pt-10 sm:grid-cols-3">
               {now.figures.map((f) => (
                 <div key={f.label}>
@@ -38,6 +43,11 @@ export default function Now() {
                 </div>
               ))}
             </dl>
+
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4 text-base">
+              <Link href="/experience/platform-engineering" className="underline underline-offset-4">Read my professional work summary</Link>
+              <a href="#path" className="underline underline-offset-4">View employment history</a>
+            </div>
 
             <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {now.detail.map((d) => (

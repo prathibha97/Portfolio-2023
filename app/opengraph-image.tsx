@@ -40,15 +40,15 @@ export default async function OpengraphImage() {
           style={{
             display: 'flex',
             flexDirection: 'column',
-            fontSize: 104,
+            fontSize: 88,
             lineHeight: 1.0,
             letterSpacing: '-0.04em',
             fontWeight: 500,
           }}
         >
-          <div style={{ display: 'flex' }}>Good products.</div>
-          <div style={{ display: 'flex' }}>Solid engineering.</div>
-          <div style={{ display: 'flex' }}>Across the stack.</div>
+          <div style={{ display: 'flex' }}>Full-stack products.</div>
+          <div style={{ display: 'flex' }}>Backend systems.</div>
+          <div style={{ display: 'flex' }}>Teams that deliver.</div>
         </div>
 
         <div
