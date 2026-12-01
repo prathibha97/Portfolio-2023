@@ -1,9 +1,29 @@
-# Portfolio
+# Prathibha Ratnayake — Portfolio
 
-Personal site for Prathibha Ratnayake — software engineer. Go services and the
-products on top of them.
+Personal portfolio and engineering writing by Prathibha Ratnayake, a full-stack
+software engineer and team lead working with Go, TypeScript, backend systems
+and web applications.
 
-Live: https://prathibha-portfolio.vercel.app
+[Live portfolio](https://prathibha-portfolio.vercel.app) ·
+[GitHub](https://github.com/prathibha97)
+
+## What is here
+
+- Selected projects with dedicated `/projects/<slug>` case-study pages.
+- Engineering articles at `/writing`, authored in MDX with draft support.
+- About, career path and current-focus sections.
+- Contact form delivered through Resend and React Email.
+- Command palette, reading progress and reduced-motion support.
+
+The repository retains its original `Portfolio-2023` name; the current site uses
+the stack below.
+
+## Related projects
+
+| Project | Source | Demo |
+| --- | --- | --- |
+| Commerce storefront | [ecommerce-store](https://github.com/prathibha97/ecommerce-store) | [Open storefront](https://ecommerce-store-three-plum.vercel.app) |
+| Commerce admin & API | [ecommerce-admin](https://github.com/prathibha97/ecommerce-admin) | [Open admin](https://ecommerce-admin-pink-gamma.vercel.app) |
 
 ## Stack
 
