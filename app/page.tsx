@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
-      <Now />
       <Projects />
+      <Now />
       <About />
       <Path />
       <WritingTeaser />

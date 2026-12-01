@@ -1,5 +1,7 @@
 'use client';
 
+import SendButton, { LAUNCH_DURATION_MS } from '@/components/primitives/send-button';
+import { motion, useReducedMotion } from 'motion/react';
 import { sendEmail } from '@/actions/sendEmail';
 import { profile } from '@/lib/data';
 import { useSectionInView } from '@/lib/hooks';
@@ -7,25 +9,38 @@ import { useRef, useState, useTransition } from 'react';
 import { toast } from 'react-hot-toast';
 
 const field =
-  'w-full border border-[var(--color-ink-3)] bg-transparent px-3.5 py-3 text-[0.9375rem] placeholder:text-[var(--color-ink-3)] outline-none transition-colors focus:border-[var(--color-ink)]';
+  'w-full border border-[var(--color-ink-3)] bg-transparent px-3.5 py-3 text-base placeholder:text-[var(--color-ink-3)] outline-none transition-colors focus:border-[var(--color-ink)]';
 
 export default function Contact() {
   const containerRef = useRef<HTMLElement>(null);
   useSectionInView('Contact', 0.4, containerRef);
 
+  const reduced = useReducedMotion();
   const [pending, startTransition] = useTransition();
   const [sent, setSent] = useState(false);
+  const [launch, setLaunch] = useState(0);
+  const submitting = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = (formData: FormData) => {
+    if (submitting.current) return;
+    submitting.current = true;
+    setLaunch(value => value + 1);
     startTransition(async () => {
-      const result = await sendEmail(formData);
-      if (!result.ok) {
-        toast.error(result.error);
-        return;
+      try {
+        // Run delivery and the short launch together; a fast response must not cut the rocket off.
+        const [result] = await Promise.all([
+          sendEmail(formData),
+          new Promise<void>(resolve => window.setTimeout(resolve, reduced ? 0 : LAUNCH_DURATION_MS)),
+        ]);
+        if (!result.ok) { toast.error(result.error); return; }
+        setSent(true);
+        formRef.current?.reset();
+      } catch {
+        toast.error('Unable to send right now. Please try again or email me directly.');
+      } finally {
+        submitting.current = false;
       }
-      setSent(true);
-      formRef.current?.reset();
     });
   };
 
@@ -39,15 +54,15 @@ export default function Contact() {
             <p className="display t-h2 max-w-[16ch]">Tell me what you&rsquo;re building.</p>
 
             <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14">
-              <div className="col-span-12 lg:col-span-5">
+              <div className="col-span-12 min-w-0 lg:col-span-5">
                 <p className="t-body text-[var(--color-ink-2)]">
                   I&rsquo;m looking for my next engineering role and I take freelance work
                   alongside my current job &mdash; full-stack products, Go services, or a short
                   focused sprint. A paragraph about the problem gets a faster answer than a brief.
                 </p>
 
-                <p className="display mt-8 text-[clamp(1.25rem,2.6vw,2rem)]">
-                  <a className="link-rule" href={`mailto:${profile.email}`}>
+                <p className="mt-8 text-[clamp(1rem,1.7vw,1.5rem)] font-medium leading-relaxed">
+                  <a className="link-rule [overflow-wrap:anywhere]" href={`mailto:${profile.email}`}>
                     {profile.email}
                   </a>
                 </p>
@@ -70,9 +85,9 @@ export default function Contact() {
                 </dl>
               </div>
 
-              <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+              <div className="col-span-12 min-w-0 lg:col-span-6 lg:col-start-7">
                 {sent ? (
-                  <div className="border-t border-[var(--color-ink)] pt-6">
+                  <motion.div initial={{ opacity: 0, y: reduced ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} role="status" className="border-t border-[var(--color-ink)] pt-6">
                     <p className="display t-h3">Sent.</p>
                     <p className="t-body mt-2 text-[var(--color-ink-2)]">
                       I read everything and reply within a day or two.
@@ -84,7 +99,7 @@ export default function Contact() {
                     >
                       Send another
                     </button>
-                  </div>
+                  </motion.div>
                 ) : (
                   <form ref={formRef} action={handleSubmit} className="flex flex-col gap-5">
                     <div>
@@ -113,17 +128,11 @@ export default function Contact() {
                         maxLength={5000}
                         rows={8}
                         placeholder="The problem, the stack, and roughly when you need it."
-                        className={`${field} resize-none`}
+                        className={`${field} min-h-40 resize-y`}
                       />
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={pending}
-                      className="self-start bg-[var(--color-ink)] px-6 py-3 text-[0.9375rem] text-[var(--color-paper)] transition-opacity hover:opacity-85 disabled:opacity-60"
-                    >
-                      {pending ? 'Sending…' : 'Send message'}
-                    </button>
+                    <SendButton pending={pending} launch={launch} />
                   </form>
                 )}
               </div>

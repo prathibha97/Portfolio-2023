@@ -2,20 +2,20 @@
 
 @theme {
   /* Paper — cool, not cream. The whole site sits on one ground. */
-  --color-paper: #fafaf8;
-  --color-paper-sunk: #f1f1ec;
+  --color-paper: #f6f7f8;
+  --color-paper-sunk: #e9eef2;
 
   /* Ink */
-  --color-ink: #14161a;
-  --color-ink-2: #565b63;
-  --color-ink-3: #6b7078; /* 4.77:1 on paper — t-meta is 13px, so it needs AA */
+  --color-ink: #1d2935;
+  --color-ink-2: #52616e;
+  --color-ink-3: #5d6b77; /* 4.77:1 on paper — t-meta is 13px, so it needs AA */
 
   /* Rules — hairlines do the structural work here, not boxes */
-  --color-rule: #dddcd4;
-  --color-rule-strong: #c2c1b7;
+  --color-rule: #d5dde3;
+  --color-rule-strong: #b9c7d1;
 
   /* Mark — oxblood. Deliberately rare: links, one timeline node, focus ring. */
-  --color-mark: #9e2b25;
+  --color-mark: #365e7a;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', Menlo, monospace;
@@ -31,7 +31,7 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -65,14 +65,14 @@
      That width shift is the only typographic "voice" trick on the site. */
 
   .display {
-    font-stretch: 88%;
+    font-stretch: 100%;
     font-weight: 500;
     letter-spacing: -0.035em;
-    line-height: 0.9;
+    line-height: 1.04;
   }
 
   .t-display {
-    font-size: clamp(3.25rem, 10.5vw, 15rem);
+    font-size: clamp(2.75rem, 4.8vw, 5rem);
   }
   .t-h2 {
     font-size: clamp(2rem, 4.6vw, 5rem);
@@ -138,7 +138,7 @@
     padding-block: 6rem;
   }
   @media (min-width: 768px) {
-    .section { padding-block: 8.5rem; }
+    .section { padding-block: 6rem; }
   }
 
   /* Ink ground. The whole site is paper except two inverted blocks, which
@@ -166,40 +166,10 @@
     background-size: 100% 1px;
   }
 
-  /* ---- Timeline rail (Path) -------------------------------------------
-     Fill tracks how far you have scrolled through the career list. Native
-     scroll-driven animation where it exists; a plain filled rail elsewhere,
-     which is a correct static state rather than a broken one. */
-
+  /* Keep reading content settled on initial load and history restoration.
+     Motion is reserved for explicit navigation and interactive controls. */
   .rail-fill {
-    transform-origin: top;
-    transform: scaleY(1);
-  }
-
-  @supports (animation-timeline: view()) {
-    .rail-fill {
-      transform: scaleY(0);
-      animation: rail-grow linear both;
-      animation-timeline: view();
-      /* The list is only a little taller than the viewport, so `contain`
-         alone gives ~100px of travel and the fill snaps. Starting partway
-         through entry buys enough scroll distance for it to read as motion. */
-      animation-range: entry 25% contain 100%;
-    }
-  }
-
-  @keyframes rail-grow {
-    to { transform: scaleY(1); }
-  }
-
-  /* ---- One orchestrated entrance, hero only ---------------------------- */
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .rise {
-    animation: rise 0.9s var(--ease-out-expo) both;
+    transform: none;
   }
 
   /* ---- Prose (MDX) ----------------------------------------------------- */
@@ -215,7 +185,7 @@
   .prose-editorial h2,
   .prose-editorial h3 {
     color: var(--color-ink);
-    font-stretch: 88%;
+    font-stretch: 100%;
     letter-spacing: -0.025em;
     margin-top: 2.75rem;
     margin-bottom: 0.75rem;

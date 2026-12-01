@@ -6,7 +6,7 @@ import lingoImg from '@/public/assets/images/lingo.png';
 export const profile = {
   name: 'Prathibha Ratnayake',
   shortName: 'Prathibha',
-  role: 'Software engineer',
+  role: 'Full-stack engineer & team lead',
   // Deliberately not a city. Timezone is the only locality worth stating
   // when the answer to "where" is "wherever the team is".
   timezone: 'GMT+5:30',
@@ -15,9 +15,10 @@ export const profile = {
   // No year here on purpose — it is the one thing on the page guaranteed to
   // go stale, and the sentence is already present tense without it.
   availability: 'Open to new roles, and taking freelance work now.',
-  email: 'prsthibha@gmail.com',
+  email: 'prathibha_ratnayake@icloud.com',
   phone: '+94 77 294 0633',
-  resume: '/CV.pdf',
+  resume: '/Prathibha_Ratnayake_Resume.pdf',
+  resumeFilename: 'Prathibha_Ratnayake_Resume.pdf',
   socials: {
     github: 'https://github.com/prathibha97',
     linkedin: 'https://linkedin.com/in/prathibha-ratnayake',
@@ -29,35 +30,23 @@ export const profile = {
 export const now = {
   company: 'BotCalm',
   headline:
-    'I design the Go service architecture behind a financial compliance platform — KYC, AML, fraud and transaction monitoring.',
+    'Full-stack delivery, platform architecture and engineering teams that grow together.',
   figures: [
-    { value: '17', label: 'Go services in the platform' },
-    { value: '20+', label: 'engineers I mentor across Go, React and Next.js' },
-    { value: '2023', label: 'first paid line of production code' },
+    { value: '17', label: 'services in the compliance platform architecture I designed' },
+    { value: '10', label: 'engineers directly mentored' },
+    { value: '20+', label: 'engineers supported through wider technical guidance' },
   ],
   detail: [
-    {
-      label: 'Architecture',
-      body: 'Defining service boundaries across 17 Go microservices, with Kafka carrying the event flows between them.',
-    },
-    {
-      label: 'Infrastructure',
-      body: 'Kubernetes deployment topology provisioned through Terraform, so environments are reproducible rather than remembered.',
-    },
-    {
-      label: 'Testing',
-      body: 'Established the team’s Go testing practice — unit and integration coverage via Testify and Testcontainers — plus the code review guidelines around it.',
-    },
-    {
-      label: 'Observability',
-      body: 'Prometheus and Grafana for the platform, Sentry on the surfaces users touch.',
-    },
+    { label: 'Product delivery', body: 'Full-stack applications with TypeScript, React, Next.js and Node.js, including authentication, permissions and integrations.' },
+    { label: 'Architecture', body: 'Designed a 17-service compliance platform architecture, Kafka event flows and Kubernetes deployment topology.' },
+    { label: 'Shared foundations', body: 'Created reusable project templates adopted across company teams and projects.' },
+    { label: 'Engineering practice', body: 'Established Go testing and code review standards, alongside hands-on mentoring and technical guidance.' },
   ],
 } as const;
 
 export const navLinks = [
-  { name: 'Now', hash: '#now' },
   { name: 'Work', hash: '#work' },
+  { name: 'Experience', hash: '#now' },
   { name: 'About', hash: '#about' },
   { name: 'Path', hash: '#path' },
   { name: 'Writing', hash: '/writing' },
@@ -65,8 +54,8 @@ export const navLinks = [
 ] as const;
 
 export const sectionLinks = [
-  { name: 'Now', hash: '#now' },
   { name: 'Work', hash: '#work' },
+  { name: 'Experience', hash: '#now' },
   { name: 'About', hash: '#about' },
   { name: 'Path', hash: '#path' },
   { name: 'Contact', hash: '#contact' },
@@ -74,14 +63,19 @@ export const sectionLinks = [
 
 export type SectionName = (typeof sectionLinks)[number]['name'] | 'Home';
 
-/**
- * Four side projects, written up properly. The clones and course builds that
- * taught me the stack are still on GitHub; the production work is under NDA,
- * so the Now section carries that weight instead.
- */
+/** Existing projects retained while the independent showcase develops. */
+export const upcomingProjects = [
+  { slug: 'trimora', title: 'Trimora', status: 'Nearly ready' },
+  { slug: 'nodesweep', title: 'NOdeSweep', status: 'Nearly ready · in development' },
+  { slug: 'interview-tracker', title: 'Interview Tracker', status: 'Nearly ready' },
+  { slug: 'tiny-link', title: 'Tiny Link', status: 'In development' },
+  { slug: 'forge', title: 'Forge', status: 'In development' },
+] as const;
+
 export const projectsData = [
   {
     title: 'Lingo',
+    provenance: 'Course / tutorial project',
     summary: 'A language-learning app built around an authoring tool',
     description:
       'A language course app in the Duolingo mould — lesson trees, a hearts system that gates practice, quests, and a Pro tier on Stripe. The half I care about is the admin side: a full authoring suite, so a course can be built and rearranged without anyone touching the database.',
@@ -92,6 +86,7 @@ export const projectsData = [
   },
   {
     title: 'Employee Management',
+    provenance: 'Existing project',
     summary: 'One place to run a small company',
     description:
       'Org chart, leave requests, project allocation and payroll in a single surface, for teams that were running all four out of spreadsheets. Every mutation writes an audit record — which turned out to matter more to the people using it than any feature on the original list.',
@@ -102,6 +97,7 @@ export const projectsData = [
   },
   {
     title: 'Commerce CMS',
+    provenance: 'Existing project',
     summary: 'Multi-tenant admin, and the API underneath it',
     description:
       'An admin for running several storefronts from one account — products, billboards, variants and orders, scoped per store. It doubles as the API the storefront below runs on, so the two were designed as one system rather than a frontend and a backend that met later.',
@@ -112,6 +108,7 @@ export const projectsData = [
   },
   {
     title: 'Commerce Storefront',
+    provenance: 'Existing project',
     summary: 'The customer half of the same system',
     description:
       'Cart, filtering and Stripe checkout against the CMS API, with webhook-driven fulfilment so orders settle without anyone watching the dashboard. Built second, which meant the API got a real consumer before it got frozen.',
@@ -124,70 +121,67 @@ export const projectsData = [
 
 export const experiencesData = [
   {
-    title: 'Senior software engineer',
-    org: 'BotCalm',
-    description:
-      'Go microservices architecture for a 17-service compliance platform, Kafka event flows, and a Kubernetes topology provisioned via Terraform. I own the technical roadmap and sprint planning, set the team’s coding and review standards, and mentor 20+ engineers across Go, React, Next.js and blockchain integration.',
-    date: '2025 — now',
+    title: 'Software Engineer – Team Lead',
+    org: 'BotCalm (Pvt) Ltd · Remote',
+    description: 'Designed a Go-based financial compliance platform architecture, including service boundaries, Kafka event flows and Kubernetes deployment topology. Led technical planning and cross-functional delivery, directly mentored 10 engineers and provided wider guidance to 20+ engineers. Created React, Next.js and NestJS templates adopted across all company teams and projects. Developed tenant-aware authentication, permissions, TypeScript SDK functionality and NestJS backend features, and contributed Terraform configurations for AWS infrastructure.',
+    date: 'Jan 2025 — Present',
     current: true,
   },
   {
-    title: 'Software engineer',
-    org: 'BotCalm',
-    description:
-      'Built a full crypto ecosystem around an Ethereum-based token in Next.js and TypeScript, then cut deployment and page-load overhead with Redis-backed caching, Next.js standalone output and leaner Docker images. Also shipped the game API integration that opened the platform to a third-party catalogue.',
-    date: '2024 — 2025',
+    title: 'Software Engineer (Full Stack)',
+    org: 'BotCalm (Pvt) Ltd · Remote',
+    description: 'Developed token-request interfaces, developer dashboards and shared web components with Next.js and TypeScript. Built wallet and swap functionality, implemented Redis-backed caching, configured standalone builds and Docker packaging, and maintained Jenkins pipelines and deployment workflows.',
+    date: 'Jul 2024 — Jan 2025',
   },
   {
-    title: 'Software engineer',
-    org: 'Sphiria Digital Studio',
-    description:
-      'Joined as an intern and left three roles later. Built a two-sided marketplace pairing event managers with audio and video providers — listings, real-time chat, proposal submission — then a customer portal for ticketing and client communication, and workflow modules for the internal management system.',
-    date: '2023 — 2024',
+    title: 'Software Engineer',
+    org: 'Sphiria Digital Studio (Pvt) Ltd',
+    description: 'Led three engineers building a customer portal for ticket management, task assignment and client communication with Next.js and Node.js. Extended internal workflow modules, led code reviews and built deployment pipelines using AWS EC2, S3 and Route 53.',
+    date: 'Apr 2024 — Jul 2024',
+  },
+  {
+    title: 'Junior Software Engineer',
+    org: 'Sphiria Digital Studio (Pvt) Ltd',
+    description: 'Developed a two-sided marketplace connecting event managers with audio and video service providers, including listings, real-time chat and proposal submission. Built internal management modules and full-stack applications with MongoDB, Express.js, React, Node.js and Next.js.',
+    date: 'Apr 2023 — Apr 2024',
+  },
+  {
+    title: 'Trainee Developer – Intern',
+    org: 'Sphiria Digital Studio (Pvt) Ltd',
+    description: 'Assisted with implementing the employee management system and supported the engineering team on other ongoing software projects.',
+    date: 'Jan 2023 — Apr 2023',
+  },
+  {
+    title: 'Operations Analyst',
+    org: 'HealthRecon Connect (Pvt) Ltd',
+    description: 'Conducted accounts receivable reporting, root-cause analysis and management reporting for healthcare revenue cycle operations. Supported operational compliance and prioritised account resolution through reporting and analysis.',
+    date: 'Jan 2021 — Aug 2022',
   },
   {
     title: 'BSc (Hons) Computer Science',
-    org: 'University of Staffordshire, UK',
-    description: 'Finished with honours while working full time.',
+    org: 'University of Staffordshire, United Kingdom',
+    description: 'Honours degree in Computer Science.',
     date: '2023 — 2024',
   },
   {
-    title: 'Operations analyst',
-    org: 'US healthcare revenue cycle',
-    description:
-      'Two years reading other people’s billing systems for a living, studying computer science at night. It is the reason I can sit in a room with people who don’t write code and still get to the actual trade-off.',
-    date: '2021 — 2022',
-  },
-  {
     title: 'Advanced Diploma in Computer Science',
-    org: 'Scottish Qualifications Authority',
-    description: 'Evenings and weekends, alongside the operations job.',
+    org: 'Scottish Qualifications Authority (SQA)',
+    description: 'Advanced Diploma in Computer Science.',
     date: '2020 — 2022',
   },
   {
-    title: 'HND in Business Management',
-    org: 'NIBM',
-    description: 'Where I started, and not where I expected to end up.',
+    title: 'Higher National Diploma in Business Management',
+    org: 'NIBM, Sri Lanka',
+    description: 'A foundation in business and management before moving into software engineering.',
     date: '2017 — 2019',
   },
 ] as const;
 
 /** No version numbers — they rot. Everything here is in the CV for a reason. */
 export const stackData = [
-  { label: 'Languages', items: ['Go', 'TypeScript', 'JavaScript', 'SQL'] },
-  {
-    label: 'Services',
-    items: ['Microservices', 'Event-driven systems', 'gRPC', 'REST', 'GraphQL', 'Node.js', 'NestJS'],
-  },
-  { label: 'Front end', items: ['React', 'Next.js', 'Redux', 'Server-side rendering', 'Tailwind'] },
-  { label: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Kafka'] },
-  {
-    label: 'Platform',
-    items: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'CI/CD', 'Nginx', 'Linux'],
-  },
-  {
-    label: 'Testing & observability',
-    items: ['Testify', 'Testcontainers', 'Integration testing', 'Prometheus', 'Grafana', 'Sentry'],
-  },
-  { label: 'Blockchain', items: ['Ethereum', 'Smart contract integration', 'Crypto wallets'] },
+  { label: 'Core stack', items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js'] },
+  { label: 'Backend', items: ['NestJS', 'Express.js', 'Go', 'REST APIs', 'GraphQL', 'Microservices'] },
+  { label: 'Data & messaging', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Apache Kafka', 'Prisma', 'GORM'] },
+  { label: 'Infrastructure', items: ['AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Git', 'CI/CD'] },
+  { label: 'Quality & observability', items: ['Testify', 'Testcontainers', 'ESLint', 'Prettier', 'Husky', 'Prometheus', 'Grafana', 'Sentry'] },
 ] as const;

@@ -12,13 +12,13 @@ import { useRef } from 'react';
  */
 export default function Now() {
   const containerRef = useRef<HTMLElement>(null);
-  useSectionInView('Now', 0.25, containerRef);
+  useSectionInView('Experience', 0.25, containerRef);
 
   return (
     <section id="now" ref={containerRef} className="on-ink scroll-mt-14">
       <div className="container-page py-20 md:py-28">
         <div className="grid grid-cols-12 gap-x-6">
-          <h2 className="t-meta col-span-12 mb-8 md:col-span-2 md:mb-0 md:self-start md:sticky md:top-20">Now</h2>
+          <h2 className="t-meta col-span-12 mb-8 md:col-span-2 md:mb-0 md:self-start md:sticky md:top-20">Experience</h2>
 
           <div className="col-span-12 md:col-span-10">
             <p className="display text-[clamp(1.75rem,3.2vw,4.5rem)] leading-[1.06] max-w-[26ch]">

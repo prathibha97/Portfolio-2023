@@ -46,9 +46,9 @@ export default async function OpengraphImage() {
             fontWeight: 500,
           }}
         >
-          <div style={{ display: 'flex' }}>Go services,</div>
-          <div style={{ display: 'flex' }}>and the products</div>
-          <div style={{ display: 'flex' }}>on top of them.</div>
+          <div style={{ display: 'flex' }}>Good products.</div>
+          <div style={{ display: 'flex' }}>Solid engineering.</div>
+          <div style={{ display: 'flex' }}>Across the stack.</div>
         </div>
 
         <div
@@ -62,7 +62,7 @@ export default async function OpengraphImage() {
             borderTop: '1px solid #c2c1b7',
           }}
         >
-          <div style={{ display: 'flex' }}>Go · Kafka · Kubernetes · TypeScript · Next.js</div>
+          <div style={{ display: 'flex' }}>TypeScript · React · Next.js · Node.js · Go</div>
           <div style={{ display: 'flex' }}>Open to new roles</div>
         </div>
       </div>

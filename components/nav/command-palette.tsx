@@ -2,7 +2,7 @@
 
 import { profile, sectionLinks } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Briefcase,
@@ -28,6 +28,7 @@ type CmdItem = {
 };
 
 export default function CommandPalette({ onClose }: { onClose: () => void }) {
+  const reduced = useReducedMotion();
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
@@ -75,11 +76,16 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       },
       {
         id: 'resume',
-        label: 'Download résumé (CV.pdf)',
+        label: 'Download résumé',
         group: 'Actions',
         icon: Download,
         action: () => {
-          window.open(profile.resume, '_blank');
+          const link = document.createElement('a');
+          link.href = profile.resume;
+          link.download = profile.resumeFilename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
           onClose();
         },
       },
@@ -162,15 +168,15 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: reduced ? 0 : 0.15 }}
       className="fixed inset-0 z-[200] grid items-start justify-items-center px-4 pt-24 bg-[var(--color-ink)]/30"
       onClick={onClose}
     >
       <motion.div
-        initial={{ y: -16, scale: 0.97, opacity: 0 }}
-        animate={{ y: 0, scale: 1, opacity: 1 }}
-        exit={{ y: -16, scale: 0.97, opacity: 0 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ y: reduced ? 0 : 4, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reduced ? 0 : 0.16, ease: 'easeOut' }}
         className="w-full max-w-xl overflow-hidden border border-[var(--color-rule-strong)] bg-[var(--color-paper)] shadow-[0_24px_60px_rgba(20,22,26,0.18)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -181,7 +187,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to…"
-            className="flex-1 bg-transparent py-4 text-sm placeholder:text-[var(--color-ink-3)] outline-none"
+            className="min-w-0 flex-1 bg-transparent py-4 text-sm placeholder:text-[var(--color-ink-3)] outline-none"
           />
           <kbd className="rounded-[3px] border border-[var(--color-rule)] px-1.5 py-0.5 text-[11px] text-[var(--color-ink-3)]">
             ESC

@@ -16,7 +16,7 @@ export default function Path() {
           <h2 className="t-meta col-span-12 mb-8 md:col-span-2 md:mb-0 md:self-start md:sticky md:top-20">Path</h2>
 
           <div className="col-span-12 md:col-span-10">
-            <p className="display t-h2 max-w-[20ch]">Operations to lead engineer, in five years.</p>
+            <p className="display t-h2 max-w-[20ch]">From operations to engineering leadership.</p>
 
             {/* A real sequence, so the dates carry it. Newest first.
                 The rail fills as you read down it — the one piece of motion

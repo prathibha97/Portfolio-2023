@@ -1,6 +1,7 @@
 import { profile } from '@/lib/data';
 import pkg from '@/package.json';
 import Link from 'next/link';
+import LocalClock from '@/components/primitives/local-clock';
 
 function buildInfo() {
   const sha =
@@ -41,6 +42,7 @@ export default function Footer() {
             <p className="t-meta mt-2">
               {profile.workingStyle}. {profile.relocation}.
             </p>
+            <LocalClock />
           </div>
 
           <div className="col-span-6 sm:col-span-3 lg:col-span-2 lg:col-start-7">

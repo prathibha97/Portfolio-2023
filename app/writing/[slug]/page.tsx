@@ -1,3 +1,4 @@
+import { ArticleH2, ArticleH3 } from '@/components/primitives/article-headings';
 import PostToc from '@/components/primitives/post-toc';
 import ReadingProgress from '@/components/primitives/reading-progress';
 import { profile } from '@/lib/data';
@@ -64,6 +65,7 @@ export default async function WritingPost({ params }: Params) {
             <article className="prose-editorial mt-12">
               <MDXRemote
                 source={post.content}
+                components={{ h2: ArticleH2, h3: ArticleH3 }}
                 options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               />
             </article>

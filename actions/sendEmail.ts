@@ -23,7 +23,7 @@ export const sendEmail = async (formData: FormData): Promise<SendEmailResult> =>
   }
 
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
       to: 'prsthibha@gmail.com',
       replyTo: senderEmail as string,
@@ -33,6 +33,7 @@ export const sendEmail = async (formData: FormData): Promise<SendEmailResult> =>
         message: message as string,
       }),
     });
+    if (error) return { ok: false, error: 'Unable to send right now. Please try again or email me directly.' };
     return { ok: true };
   } catch (error: unknown) {
     return { ok: false, error: getErrorMessage(error) };

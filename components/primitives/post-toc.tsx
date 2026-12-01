@@ -63,11 +63,7 @@ export default function PostToc() {
             <li key={h.id} className={cn(h.level === 3 && 'pl-3')}>
               <a
                 href={`#${h.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' });
-                  setActive(h.id);
-                }}
+                onClick={() => setActive(h.id)}
                 className={cn(
                   'group relative block py-0.5 text-[12.5px] leading-snug transition-colors',
                   isActive

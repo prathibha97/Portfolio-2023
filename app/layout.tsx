@@ -1,4 +1,5 @@
 import Header from '@/components/nav/header';
+import SmoothScroll from '@/components/primitives/smooth-scroll';
 import Footer from '@/components/sections/footer';
 import ActiveSectionContextProvider from '@/context/active-section-context';
 import { profile } from '@/lib/data';
@@ -26,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const DESCRIPTION =
-  'Software engineer. I build Go services and the products that sit on top of them — currently the Go architecture behind a 17-service financial compliance platform.';
+  'Full-stack engineer and team lead building products with TypeScript, React, Next.js and Node.js, with experience in backend architecture, Go and cloud infrastructure.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://prathibha-portfolio.vercel.app'),
@@ -37,8 +38,9 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     'Software engineer',
-    'Go developer',
-    'Golang',
+    'Full-stack engineer',
+    'React developer',
+    'Node.js developer',
     'Next.js developer',
     'TypeScript',
     'Remote engineer',
@@ -80,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <ActiveSectionContextProvider>
+          <SmoothScroll />
           <Header />
           {children}
           <Footer />

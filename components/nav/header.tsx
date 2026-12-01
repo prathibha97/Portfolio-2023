@@ -33,7 +33,7 @@ export default function Header() {
         <div className="container-page flex h-14 items-center justify-between gap-6">
           <Link
             href="/"
-            className="link-rule text-[0.9375rem] font-medium"
+            className="link-rule shrink-0 whitespace-nowrap text-[0.9375rem] font-medium"
             onClick={() => {
               setActiveSection('Home');
               setTimeOfLastClicked(Date.now());
@@ -43,7 +43,7 @@ export default function Header() {
           </Link>
 
           <nav className="flex items-center gap-5">
-            <ul className="hidden items-center gap-5 text-[0.9375rem] sm:flex">
+            <ul className="hidden items-center gap-5 text-[0.9375rem] lg:flex">
               {navLinks.map((link) => {
                 const isRoute = link.hash.startsWith('/');
                 const href = isRoute ? link.hash : isHome ? link.hash : `/${link.hash}`;
@@ -82,8 +82,8 @@ export default function Header() {
               aria-label="Open the jump-to menu"
             >
               {/* ⌘K means nothing on a phone, where this is the only nav. */}
-              <span className="sm:hidden">Menu</span>
-              <span className="hidden sm:inline" aria-hidden>
+              <span className="lg:hidden">Menu</span>
+              <span className="hidden lg:inline" aria-hidden>
                 ⌘K
               </span>
             </button>
