@@ -3,6 +3,7 @@ import ecomImg from '@/public/assets/images/ecommerce.png';
 import emsImg from '@/public/assets/images/ems.png';
 import lingoImg from '@/public/assets/images/lingo.png';
 import nodesweepImg from '@/public/assets/images/nodesweep.png';
+import stagebookImg from '@/public/assets/images/stagebook.png';
 
 export const profile = {
   name: 'Prathibha Ratnayake',
@@ -67,12 +68,49 @@ export type SectionName = (typeof sectionLinks)[number]['name'] | 'Home';
 /** Existing projects retained while the independent showcase develops. */
 export const upcomingProjects = [
   { slug: 'trimora', title: 'Trimora', status: 'Nearly ready' },
-  { slug: 'interview-tracker', title: 'Interview Tracker', status: 'Nearly ready' },
   { slug: 'tiny-link', title: 'Tiny Link', status: 'In development' },
   { slug: 'forge', title: 'Forge', status: 'In development' },
 ] as const;
 
 export const projectsData = [
+  {
+    title: 'Stagebook',
+    provenance: 'Full-stack application',
+    summary: 'A hiring workspace that keeps conversations and next steps connected',
+    description:
+      'Stagebook brings candidates, position pipelines, interview scheduling and structured feedback into one hiring workspace. The hiring desk surfaces upcoming conversations and missing feedback, while configurable workflows give each position its own interview stages. A forest-green and warm-neutral interface keeps the focus on people and decisions. The app runs on Vercel with PostgreSQL on Neon.',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'NextAuth'],
+    imageUrl: stagebookImg,
+    link: 'https://interview-tracker-gamma.vercel.app/',
+    sourceLink: 'https://github.com/prathibha97/interview-tracker',
+    year: '2026',
+    caseStudy: [
+      {
+        title: 'The problem',
+        body: 'Hiring information often lives in separate candidate lists, calendars and interview notes. Stagebook connects those records so the next action is visible: schedule a conversation, review an interview or collect missing feedback. The dashboard starts with that work, followed by the upcoming agenda and open positions.',
+      },
+      {
+        title: 'A pipeline grounded in interviews',
+        body: 'Positions connect to configurable workflows with ordered stages. A candidate’s pipeline placement comes from their latest scheduled or completed interview, keeping the board consistent with the interview record. Candidate profiles bring together notes, tags, status and interview history; interview briefs collect the panel, timing, stage and feedback in one place.',
+      },
+      {
+        title: 'Permissions across the full stack',
+        body: 'NextAuth handles sessions, with Prisma connecting the application to PostgreSQL. Admin, manager and interviewer roles control access to the workspace. Report permissions are checked in server actions, and the position and stage endpoints require authentication, so access checks also apply when a request bypasses the interface.',
+      },
+      {
+        title: 'Reports that explain their numbers',
+        body: 'Six reports cover candidate status, sources, positions, time to hire, interviewer recommendations and monthly hires. Labeled horizontal bars show counts and shares directly; monthly columns use an integer scale starting at zero, with exact figures available in a table. Loading, empty and failure states are distinct, and server failures surface as errors instead of misleading zero totals.',
+      },
+      {
+        title: 'Designing for daily use',
+        body: 'A compact open-book mark, forest-green accents and serif headings give Stagebook a consistent identity. The hiring desk prioritizes follow-ups, the interview page reads as a brief, and reports keep filters and labels close to the data. Responsive navigation, keyboard-accessible controls and readable mobile layouts carry the same workflow onto smaller screens.',
+      },
+      {
+        title: 'Verification and current limits',
+        body: 'The application passes 10 automated tests, type checking and a production build. Browser verification covered candidate creation, interview scheduling, completion and structured feedback, as well as report filters and mobile layouts. Production sign-in and reports were verified against the seeded Neon database. Hire timing is an estimate based on the candidate’s last update; a dedicated hire-date event remains future work.',
+      },
+    ],
+  },
   {
     title: 'NodeSweep',
     provenance: 'Independent project',
