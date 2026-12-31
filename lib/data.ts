@@ -1,9 +1,9 @@
-import ecomAdminImg from '@/public/assets/images/ecommerce-admin.png';
-import ecomImg from '@/public/assets/images/ecommerce.png';
-import emsImg from '@/public/assets/images/ems.png';
-import lingoImg from '@/public/assets/images/lingo.png';
-import nodesweepImg from '@/public/assets/images/nodesweep.png';
-import stagebookImg from '@/public/assets/images/stagebook.png';
+import ecomAdminImg from '@/public/assets/images/commerce-cms-cover.png';
+import ecomImg from '@/public/assets/images/commerce-storefront-cover.png';
+import emsImg from '@/public/assets/images/employee-management-cover.png';
+import lingoImg from '@/public/assets/images/lingo-cover.png';
+import nodesweepImg from '@/public/assets/images/nodesweep-cover.png';
+import stagebookImg from '@/public/assets/images/stagebook-cover.png';
 
 export const profile = {
   name: 'Prathibha Ratnayake',

@@ -23,8 +23,8 @@ export default function Projects() {
             <motion.article key={project.title} initial={false} whileHover={reduced ? undefined : { y: -2 }} transition={{ duration: 0.2, ease: 'easeOut' }} className="min-w-0">
               <Link href={`/projects/${project.title.toLowerCase().replaceAll(' ', '-')}`} className="group block">
                 <div className="bg-[var(--color-paper-sunk)] p-4 sm:p-6">
-                  <div className="relative aspect-[16/10] overflow-hidden border border-[var(--color-rule)]">
-                    <Image src={project.imageUrl} alt={`${project.title} application screenshot`} fill sizes="(min-width: 768px) 45vw, 100vw" placeholder="blur" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01] motion-reduce:transition-none" />
+                  <div className="relative aspect-[4/3] overflow-hidden border border-[var(--color-rule)]">
+                    <Image src={project.imageUrl} alt={`${project.title} project cover`} fill sizes="(min-width: 768px) 45vw, 100vw" placeholder="blur" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.01] motion-reduce:transition-none" />
                   </div>
                 </div>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--color-ink-2)]"><span>{project.provenance}</span><span>{project.year}</span></div>

@@ -25,8 +25,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h1 className="display t-display">{project.title}</h1>
         <p className="t-body-lg mt-6 text-[var(--color-ink-2)]">{project.summary}</p>
       </header>
-      <div className="relative aspect-[16/10] overflow-hidden border border-[var(--color-rule)] bg-[var(--color-paper-sunk)]">
-        <Image src={project.imageUrl} alt={`${project.title} application screenshot`} fill priority sizes="(min-width: 1280px) 1100px, 100vw" placeholder="blur" className="object-cover object-top" />
+      <div className="relative aspect-[4/3] overflow-hidden border border-[var(--color-rule)] bg-[var(--color-paper-sunk)]">
+        <Image src={project.imageUrl} alt={`${project.title} project cover`} fill priority sizes="(min-width: 1280px) 1100px, 100vw" placeholder="blur" className="object-cover object-top" />
       </div>
       <div className="my-12 grid gap-10 md:grid-cols-[2fr_1fr]">
         <section><h2 className="t-h3">Project overview</h2><p className="t-body mt-5 text-[var(--color-ink-2)]">{project.description}</p>{project.provenance === 'Course / tutorial project' && <p className="t-body mt-5 text-[var(--color-ink-2)]">Built as course or tutorial practice. This project demonstrates learning and implementation experience; it is presented separately from professional work.</p>}</section>
